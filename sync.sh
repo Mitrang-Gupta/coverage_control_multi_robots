@@ -6,5 +6,5 @@ set -e
 cd "$(dirname "$0")"
 cp coverage/core.py coverage/field.py gazebo/src/coverage_control/coverage_control/
 (cd coverage && python3 build_submission.py)
-cp coverage/robotarium_submit.py robotarium/
+mv coverage/robotarium_submit.py robotarium/
 echo "synced: gazebo package + robotarium/robotarium_submit.py"
