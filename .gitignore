@@ -10,3 +10,4 @@ coverage_*.npy
 *.egg-info/
 .DS_Store
 coverage/robotarium_submit.py
+.pytest_cache/
