@@ -105,14 +105,18 @@ class RFFEstimator:
     def features(self, X):
         return np.sqrt(2.0 / self.D) * np.cos(X @ self.W.T + self.b)
 
-    def update(self, X, y, dt):
-        """X: (n,2) measurement locations, y: (n,) noisy measurements, dt: step length (s)."""
+    def update(self, X, y, dt, solve=True):
+        """X: (n,2) measurement locations, y: (n,) noisy measurements, dt: step length (s).
+        solve=False accumulates the information only; theta keeps its previous value. The
+        D x D solve is the dominant per-step cost, and the density changes slowly, so it can
+        safely be re-solved every few steps on a CPU-limited platform."""
         lam = np.exp(-dt / self.tau) if np.isfinite(self.tau) else 1.0
         Z = self.features(np.atleast_2d(X))
         y = np.atleast_1d(y)
         self.A = lam * self.A + Z.T @ Z / self.noise2
         self.r = lam * self.r + Z.T @ y / self.noise2
-        self.theta = np.linalg.solve(self.A + self.reg, self.r)
+        if solve:
+            self.theta = np.linalg.solve(self.A + self.reg, self.r)
 
     def predict(self, X, floor=0.0):
         return np.maximum(self.features(X) @ self.theta, floor)
