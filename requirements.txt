@@ -1,0 +1,7 @@
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+pytest>=7.0
+# Robotarium simulator (for robotarium/run_robotarium_study.py):
+#   git clone https://github.com/robotarium/robotarium_python_simulator
+#   pip install -e robotarium_python_simulator

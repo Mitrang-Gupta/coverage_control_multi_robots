@@ -1,0 +1,23 @@
+{
+  "learned (this run)": {
+    "H": 0.08729183677042192,
+    "centroid_err": 0.08036152343088744,
+    "cover_radius": 0.7865767697924504,
+    "cover_radius_dense": 0.44965613269973265,
+    "min_sep_overall": 0.5111976718144582
+  },
+  "oracle (knows phi)": {
+    "H": 0.07451976901910734,
+    "centroid_err": 0.012721984861893083,
+    "cover_radius": 0.8077873188127879,
+    "cover_radius_dense": 0.32238938209257706,
+    "min_sep_overall": 0.40116683909879297
+  },
+  "static uniform": {
+    "H": 0.10274831994017486,
+    "centroid_err": 0.10995523040629482,
+    "cover_radius": 0.612209114600559,
+    "cover_radius_dense": 0.5706653269989899,
+    "min_sep_overall": 0.7999999999999999
+  }
+}

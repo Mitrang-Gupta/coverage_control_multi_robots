@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+build/
+install/
+log/
+.colcon*
+robotarium_study/
+coverage_gazebo.npz
+coverage_*.npy
+*.egg-info/
+.DS_Store
